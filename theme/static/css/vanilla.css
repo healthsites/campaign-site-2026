@@ -1419,9 +1419,9 @@ section {
 
 /* Hero image (replaces placeholder SVG) */
 .hero-image img {
+    display: block;
     width: 100%;
-    height: 420px;
-    object-fit: cover;
+    height: auto;
     border-radius: 10px;
     box-shadow: 0 12px 32px rgba(60, 76, 87, 0.18);
 }
@@ -1586,7 +1586,7 @@ section {
     .etapes { grid-template-columns: 1fr; }
     .governance .container { grid-template-columns: 1fr; gap: 2rem; }
     .governance .gov-media { order: -1; }
-    .hero-image img { height: 300px; }
+    .hero-image img { max-width: 480px; margin: 0 auto; }
 }
 
 @media (max-width: 640px) {
@@ -3063,6 +3063,26 @@ nav summary {
 .process-footnote i { color: var(--primary-color); margin-right: 0.3rem; }
 .process-footnote a { color: var(--primary-color); font-weight: 600; text-decoration: none; }
 .process-footnote a:hover { text-decoration: underline; }
+
+/* Methodology photo (under the process footnote) */
+.method-photo {
+    max-width: 560px;
+    margin: 2rem auto 0;
+}
+.method-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(60, 76, 87, 0.18);
+}
+.method-photo figcaption {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+    text-align: center;
+}
+.method-photo figcaption a { color: var(--primary-color); font-weight: 600; }
 
 /* Three ways to engage */
 .engagement { padding: 4rem 0; background: var(--bg-light); }
