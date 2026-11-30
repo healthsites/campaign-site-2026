@@ -10,7 +10,7 @@
     <div class="container">
         <div class="hero-content">
             <p class="kicker">
-                {% if is_french %}Campagne de Cartographie Sanitaire d'Urgence · Saint-Louis, Sénégal{% else %}Emergency Health Mapping Campaign · Saint-Louis, Senegal{% endif %}
+                {% if is_french %}Une collaboration de données pour des données fiables sur les établissements de santé{% else %}A data collaborative for accurate health facility data{% endif %}
             </p>
 
             {% if is_french %}
@@ -29,9 +29,9 @@
 
             <p class="hero-subtitle">
                 {% if is_french %}
-                <strong>Campagne réalisée :</strong> ~400 établissements validés et 35 établissements d'orientation pour les urgences maternelles identifiés à Saint-Louis. Financez la collaboration de données pour maintenir ces données et étendre le travail.
+                <strong>Campagne réalisée :</strong> ~400 établissements validés et 35 établissements d'orientation pour les urgences maternelles identifiés à Saint-Louis. En situation d'urgence, il n'y a pas de temps pour construire une carte à partir de zéro. Une collaboration de données maintient l'exactitude des données sur les établissements de santé avant que la crise ne survienne. Financez la collaboration de données pour maintenir ces données et étendre le travail.
                 {% else %}
-                <strong>Campaign delivered:</strong> ~400 facilities validated and 35 emergency maternal referral facilities identified in Saint-Louis. Fund the data collaborative to keep this data current and extend the work.
+                <strong>Campaign delivered:</strong> ~400 facilities validated and 35 emergency maternal referral facilities identified in Saint-Louis. In an emergency there's no time to build a map from scratch. A data collaborative keeps health facility data accurate before the crisis begins. Fund the data collaborative to keep this data current and extend the work.
                 {% endif %}
             </p>
 
@@ -51,9 +51,11 @@
         </div>
 
         <div class="hero-image">
-            <img src="{{ SITEURL }}/theme/images/Lamine-Ndiaye-OpenStreetMap-Senegal.jpg" alt="Lamine Ndiaye - OpenStreetMap Senegal">
+            <img src="{{ SITEURL }}/theme/images/mozambique-mother-baby.jpg"
+                 alt="{% if is_french %}Une mère portant une bassine sur la tête et son bébé sur le dos marche vers l'eau, au Mozambique.{% else %}A mother carrying a basin on her head and her baby on her back walks towards the water in Mozambique.{% endif %}"
+                 width="843" height="860">
             <p class="hero-image-caption">
-                <a href="https://www.openstreetmap.org/user/Lamine%20Ndiaye" target="_blank" rel="noopener">Lamine Ndiaye</a> — OpenStreetMap Senegal
+                {% if is_french %}Une mère et son bébé au Mozambique{% else %}A mother and her baby in Mozambique{% endif %}
             </p>
         </div>
     </div>
@@ -91,6 +93,14 @@
                 {% if is_french %} — toutes les données validées reviennent au Ministère de la Santé en tant que validateur de référence{% else %} — all validated data flows back to the Ministry of Health as the validator of record{% endif %}</li>
         </ul>
         <p class="process-footnote"><i class="fa fa-file-text-o"></i> {% if is_french %}Notre approche est documentée dans un article en libre accès évalué par les pairs. <a href="https://doi.org/10.5281/zenodo.10443334" target="_blank" rel="noopener">Lire la méthodologie (Zenodo, 2023) →</a>{% else %}Our approach is documented in a peer-reviewed open-access paper. <a href="https://doi.org/10.5281/zenodo.10443334" target="_blank" rel="noopener">Read the methodology (Zenodo, 2023) →</a>{% endif %}</p>
+        <figure class="method-photo">
+            <img src="{{ SITEURL }}/theme/images/Lamine-Ndiaye-OpenStreetMap-Senegal.jpg"
+                 alt="{% if is_french %}Lamine Ndiaye, d'OpenStreetMap Sénégal, travaille sur un ordinateur portable.{% else %}Lamine Ndiaye of OpenStreetMap Senegal working on a laptop.{% endif %}"
+                 width="1200" height="900" loading="lazy">
+            <figcaption>
+                <a href="https://www.openstreetmap.org/user/Lamine%20Ndiaye" target="_blank" rel="noopener">Lamine Ndiaye</a> — {% if is_french %}OpenStreetMap Sénégal, co-auteur de l'article{% else %}OpenStreetMap Senegal, co-author of the paper{% endif %}
+            </figcaption>
+        </figure>
     </div>
 </section>
 
