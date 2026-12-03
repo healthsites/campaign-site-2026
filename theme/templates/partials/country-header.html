@@ -8,7 +8,16 @@
             <span aria-current="page">{{ page.country|default(page.title) }}</span>
         </nav>
         <h1>{{ page.title }}</h1>
-        {% if header_badge %}{{ header_badge }}{% endif %}
+        {% set reg = REGISTER.by_page.get(page.slug) if REGISTER else None %}
+        {% if header_badge %}{{ header_badge }}
+        {% elif reg %}{# status from data/countries.csv, the same as on /campaigns/ #}
+        <p class="hub-status">
+            <span class="hub-chip s-{{ reg.status }}"><i class="fa {{ reg.status_icon }}" aria-hidden="true"></i>{{ reg.status_label }}</span>
+            {% if reg.in_use %}<span class="hub-flag f-use"><i class="fa fa-line-chart" aria-hidden="true"></i>In use</span>{% endif %}
+            {% if reg.community_ready %}<span class="hub-flag f-comm"><i class="fa fa-flag" aria-hidden="true"></i>Mapping community ready</span>{% endif %}
+            {% if reg.on_hold %}<span class="hub-flag f-hold"><i class="fa fa-pause-circle-o" aria-hidden="true"></i>On hold</span>{% endif %}
+        </p>
+        {% endif %}
         {% if page.summary %}<p class="page-lede">{{ page.summary|striptags }}</p>{% endif %}
         {% if header_actions %}{{ header_actions }}{% endif %}
     </div>

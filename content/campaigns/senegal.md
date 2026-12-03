@@ -9,7 +9,6 @@ map_center_lat: 14.5
 map_center_lng: -14.5
 map_zoom: 6
 country: Senegal
-stage: active
 campaign_country: true
 languages: EN / FR
 summary: 14 medical regions — Phase 1 complete, Phase 2 seeking support.

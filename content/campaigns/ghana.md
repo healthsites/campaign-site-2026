@@ -4,10 +4,9 @@ Slug: campaigns/ghana
 Lang: en
 Status: published
 country: Ghana
-stage: forming
 campaign_country: true
 languages: EN / Akan / Dagbani
-summary: Working group forming — no active campaign yet.
+summary: No campaign yet. See what is already mapped, and tell us if a campaign would help your work.
 order: 7
 geojson_file: gha_admin1.geojson
 facilities_geojson: gha_facilities.geojson

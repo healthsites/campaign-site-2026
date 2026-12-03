@@ -4187,3 +4187,37 @@ a.sreg-card:hover {
 .sreg-card--open { border-left-color: #b0bec5; padding: 18px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 .sreg-card--open h3 { font-size: 1.15rem; }
 .status-chip--open { background: #eceff1; color: #3c4c57; }
+
+/* ============================================================================
+   CAMPAIGN STATUS CHIPS AND FLAGS
+   One status per country, from data/countries.csv (plugins/campaign_register).
+   Used on /campaigns/ and in the country page header.
+   ============================================================================ */
+.s-open       { --st-fill: #f3f0ea; --st-tint: #ffffff; --st-ink: #3c4c57; --st-border: #8a9399; --st-label: #3c4c57; }
+.s-interest   { --st-fill: #cfe6f6; --st-tint: #e3f1fa; --st-ink: #0b4a6f; --st-border: #9cc9e8; --st-label: #0b4a6f; }
+.s-proposal   { --st-fill: #86bfe6; --st-tint: #cde4f5; --st-ink: #0a3f60; --st-border: #86bfe6; --st-label: #0a3f60; }
+.s-ministry-led { --st-fill: #1f6fb2; --st-tint: #dbe8f5; --st-ink: #154f80; --st-border: #1f6fb2; --st-label: #ffffff; }
+.s-active     { --st-fill: #e69f00; --st-tint: #fde8c2; --st-ink: #6b4400; --st-border: #e69f00; --st-label: #3b2600; }
+.s-validated  { --st-fill: #bfe2d3; --st-tint: #d3ede4; --st-ink: #0b4d3b; --st-border: #0e6b52; --st-label: #0b4d3b; }
+/* "Regions validated" is never the whole country: maps fill it light and draw only the validated
+   medical regions in --st-region (see campaigns-hub.css). */
+:root { --st-region: #0e6b52; }
+
+.hub-chip,
+.hub-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font: 600 12px/1.6 var(--font-heading);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+.hub-chip { background: var(--st-tint); color: var(--st-ink); border-color: var(--st-border); }
+.hub-chip.s-open { border-style: dashed; }
+.hub-flag.f-use  { background: #cf2f38; color: #ffffff; }
+.hub-flag.f-comm { background: #ffffff; color: #3c4c57; border-color: #3c4c57; }
+.hub-flag.f-hold { background: #eceae6; color: #4a4a4a; border-color: #cfcac2; }
+.page-header-band .hub-status { margin: 4px 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }

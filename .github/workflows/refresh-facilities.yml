@@ -44,6 +44,12 @@ jobs:
           HEALTHSITES_API_KEY: ${{ secrets.HEALTHSITES_API_KEY }}
         run: python3 scripts/healthsites_facilities.py refresh --report "$RUNNER_TEMP/facility-report.md"
 
+      - name: Count facilities in every African country (54 API calls)
+        continue-on-error: true   # the map refresh still opens its pull request if this fails
+        env:
+          HEALTHSITES_API_KEY: ${{ secrets.HEALTHSITES_API_KEY }}
+        run: python3 scripts/africa_counts.py
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 
@@ -60,7 +66,9 @@ jobs:
         with:
           branch: data/weekly-facility-refresh
           delete-branch: true
-          add-paths: theme/static/geojson/*_facilities.geojson
+          add-paths: |
+            theme/static/geojson/*_facilities.geojson
+            data/africa_facility_counts.json
           commit-message: "Data: weekly health facility refresh"
           title: "Weekly health facility refresh"
           body-path: ${{ runner.temp }}/facility-report.md
