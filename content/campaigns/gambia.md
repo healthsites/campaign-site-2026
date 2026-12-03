@@ -4,10 +4,9 @@ Slug: campaigns/gambia
 Lang: en
 Status: published
 country: The Gambia
-stage: forming
 campaign_country: true
 languages: EN
-summary: Working group forming — no active campaign yet.
+summary: Organisations have asked for better health facility data here. No campaign yet.
 order: 8
 geojson_file: gmb_admin1.geojson
 facilities_geojson: gmb_facilities.geojson

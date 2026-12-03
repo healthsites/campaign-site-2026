@@ -116,6 +116,22 @@ Every campaign country has four files (The Gambia, `gmb`, is the worked example)
    `order`, `geojson_file`, `facilities_geojson`, `map_center_lat`, `map_center_lng` and
    `map_zoom`. Copy `ghana.md`.
 
+### Campaign register (the status of every country)
+
+`data/countries.csv` is the **only** place a country's status is set. It has one row for each of the 54 African countries. `plugins/campaign_register` reads it into `REGISTER`, which `/campaigns/` (the Africa hub, `campaigns.html`) and the country page header (`partials/country-header.html`) both use. The old `stage:` front matter field is gone.
+
+- **Statuses:** `open`, `interest`, `proposal`, `ministry-led`, `active`, `validated`. Labels, icons and calls to action are defined once, in `STATUSES` in the plugin.
+- **Flags beside the status:** `in_use_url` + `in_use_text` (the "In use" badge), `ready_communities` (the "Mapping community ready" flag), `on_hold`.
+- **Counts:** `interested_orgs`, `ready_communities`, `facilities_validated`.
+- **Medical regions:** `validated_regions` lists the validated regions by name, separated by `;`, spelled as `adm1_name` in the country's `<iso3>_admin1.geojson` (e.g. `Saint-Louis;Matam`); `regions_total` is how many medical regions the country has. The `validated` status is labelled **Regions validated** and always shows *n of total*, because it never means the whole country. On the map the country is light green and only the validated regions are dark green; the tile shows a progress bar.
+- **Rules** (the build stops if one is broken): any status except `open` needs `evidence` and `status_since`; `interest` needs `interested_orgs` ≥ 1; `validated` needs at least one name in `validated_regions` and a `regions_total`, and every name must exist in the boundary file; the "In use" badge needs a public link; no two countries share a map tile.
+- **The file is public.** Never put partner names, amounts or private notes in it. `tests/test_campaign_register.py` fails if common partner names appear.
+- **To change a status:** edit the row, run `python -m unittest discover -s tests`, review `/campaigns/` and the country page on localhost, then publish through a pull request. The commit message names the evidence.
+- **Facility counts:** country map files (`*_facilities.geojson`) first, then `data/africa_facility_counts.json`, which `python3 scripts/africa_counts.py` writes (54 calls to the healthsites.io statistic endpoint; also run by the Monday refresh).
+- **Two map views, one switch:** the card on `/campaigns/` shows the outline map by default, with a **Map | Tiles** switch; the browser remembers the choice. Without JavaScript the outline map shows.
+- **The outline map:** `data/africa_shapes.json`, one SVG path per country, built by `python3 scripts/africa_shapes.py` from Natural Earth 1:50m (public domain, via world-atlas 2.0.2). It matches countries by the `iso_num` column, and adds the medical regions of every country with an `<iso3>_admin1.geojson` file. Somaliland is drawn as part of Somalia, Western Sahara as disputed. Re-run the script after adding or changing a boundary file, or to change the map's size or detail; statuses never live in it.
+- **The tile map:** `tile_col` and `tile_row` place each country on an 11 × 10 grid. Western Sahara is drawn as a disputed tile with no status (`DISPUTED` in the plugin).
+
 ### Templates
 
 Located in `theme/templates/` (Jinja2):

@@ -4,10 +4,9 @@ Slug: campaigns/south-africa
 Lang: en
 Status: published
 country: South Africa
-stage: forming
 campaign_country: true
 languages: EN / Xhosa / Zulu
-summary: Working group forming — no active campaign yet.
+summary: No campaign yet. See what is already mapped, and tell us if a campaign would help your work.
 order: 3
 geojson_file: zaf_admin1.geojson
 facilities_geojson: zaf_facilities.geojson

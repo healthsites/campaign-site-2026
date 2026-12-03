@@ -4,10 +4,9 @@ Slug: campaigns/mozambique
 Lang: en
 Status: published
 country: Mozambique
-stage: forming
 campaign_country: true
 languages: EN / PT
-summary: Working group forming — no active campaign yet.
+summary: A campaign proposal is being prepared. No campaign in the field yet.
 order: 4
 geojson_file: moz_admin1.geojson
 facilities_geojson: moz_facilities.geojson

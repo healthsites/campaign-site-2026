@@ -63,7 +63,7 @@ GITHUB_DISCUSSION_URL = 'https://github.com/healthsites/healthsites/discussions'
 
 PLUGIN_PATHS = ['plugins']
 PLUGINS = ['pelican.plugins.sitemap', 'twitter_timeline_loader', 'tasking_manager',
-           'healthsites_facilities']
+           'healthsites_facilities', 'campaign_register']  # campaign_register reads HEALTHSITES, so it comes last
 
 # HOT Tasking Manager campaigns shown on country pages (country_slug -> campaign tag).
 TASKING_MANAGER_CAMPAIGNS = {

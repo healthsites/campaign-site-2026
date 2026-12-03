@@ -4,10 +4,9 @@ Slug: campaigns/tunisia
 Lang: en
 Status: published
 country: Tunisia
-stage: forming
 campaign_country: true
 languages: EN / AR
-summary: Working group forming — no active campaign yet.
+summary: No campaign yet. See what is already mapped, and tell us if a campaign would help your work.
 order: 6
 geojson_file: tun_admin1.geojson
 facilities_geojson: tun_facilities.geojson

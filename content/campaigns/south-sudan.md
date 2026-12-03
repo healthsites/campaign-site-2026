@@ -5,10 +5,9 @@ Lang: en
 Status: published
 country: South Sudan
 country_slug: south-sudan
-stage: forming
 campaign_country: true
 languages: EN / AR
-summary: Working group forming — no active campaign yet.
+summary: No campaign yet. See what is already mapped, and tell us if a campaign would help your work.
 order: 5
 geojson_file: ssd_admin1.geojson
 facilities_geojson: ssd_facilities.geojson

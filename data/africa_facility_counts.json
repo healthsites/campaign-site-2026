@@ -1,0 +1,386 @@
+{
+ "downloaded": "2026-12-03",
+ "source": "healthsites.io API v3, /facilities/statistic/",
+ "attribution": "healthsites.io / (c) OpenStreetMap contributors",
+ "licence": "ODbL 1.0",
+ "countries": {
+  "AGO": {
+   "facilities": 854,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-11-18",
+   "api_name": "Angola"
+  },
+  "BDI": {
+   "facilities": 940,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-11-09",
+   "api_name": "Burundi"
+  },
+  "BEN": {
+   "facilities": 891,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-11-16",
+   "api_name": "Benin"
+  },
+  "BFA": {
+   "facilities": 1252,
+   "basic": 11,
+   "complete": 0,
+   "last_edit": "2026-11-24",
+   "api_name": "Burkina Faso"
+  },
+  "BWA": {
+   "facilities": 249,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-09-10",
+   "api_name": "Botswana"
+  },
+  "CAF": {
+   "facilities": 432,
+   "basic": 5,
+   "complete": 0,
+   "last_edit": "2026-07-23",
+   "api_name": "Central African Republic"
+  },
+  "CIV": {
+   "facilities": 2496,
+   "basic": 8,
+   "complete": 0,
+   "last_edit": "2026-11-13",
+   "api_name": "Ivory Coast"
+  },
+  "CMR": {
+   "facilities": 1991,
+   "basic": 19,
+   "complete": 0,
+   "last_edit": "2026-11-04",
+   "api_name": "Cameroon"
+  },
+  "COD": {
+   "facilities": 3743,
+   "basic": 11,
+   "complete": 0,
+   "last_edit": "2026-11-20",
+   "api_name": "Democratic Republic of the Congo"
+  },
+  "COG": {
+   "facilities": 391,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-08-13",
+   "api_name": "Congo-Brazzaville"
+  },
+  "COM": {
+   "facilities": 68,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-11-11",
+   "api_name": "Comoros"
+  },
+  "CPV": {
+   "facilities": 137,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-06-29",
+   "api_name": "Cape Verde"
+  },
+  "DJI": {
+   "facilities": 49,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-09-21",
+   "api_name": "Djibouti"
+  },
+  "DZA": {
+   "facilities": 11235,
+   "basic": 19,
+   "complete": 0,
+   "last_edit": "2026-12-03",
+   "api_name": "Algeria"
+  },
+  "EGY": {
+   "facilities": 2069,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-11-29",
+   "api_name": "Egypt"
+  },
+  "ERI": {
+   "facilities": 40,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-08-20",
+   "api_name": "Eritrea"
+  },
+  "ETH": {
+   "facilities": 1155,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-11-14",
+   "api_name": "Ethiopia"
+  },
+  "GAB": {
+   "facilities": 382,
+   "basic": 11,
+   "complete": 0,
+   "last_edit": "2026-12-01",
+   "api_name": "Gabon"
+  },
+  "GHA": {
+   "facilities": 2306,
+   "basic": 31,
+   "complete": 0,
+   "last_edit": "2026-12-02",
+   "api_name": "Ghana"
+  },
+  "GIN": {
+   "facilities": 1092,
+   "basic": 73,
+   "complete": 0,
+   "last_edit": "2026-10-09",
+   "api_name": "Guinea"
+  },
+  "GMB": {
+   "facilities": 132,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-09-08",
+   "api_name": "The Gambia"
+  },
+  "GNB": {
+   "facilities": 60,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2024-11-06",
+   "api_name": "Guinea-Bissau"
+  },
+  "GNQ": {
+   "facilities": 25,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-10-08",
+   "api_name": "Equatorial Guinea"
+  },
+  "KEN": {
+   "facilities": 2645,
+   "basic": 19,
+   "complete": 0,
+   "last_edit": "2026-12-02",
+   "api_name": "Kenya"
+  },
+  "LBR": {
+   "facilities": 1175,
+   "basic": 124,
+   "complete": 0,
+   "last_edit": "2026-11-12",
+   "api_name": "Liberia"
+  },
+  "LBY": {
+   "facilities": 2990,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-11-10",
+   "api_name": "Libya"
+  },
+  "LSO": {
+   "facilities": 197,
+   "basic": 2,
+   "complete": 0,
+   "last_edit": "2026-10-28",
+   "api_name": "Lesotho"
+  },
+  "MAR": {
+   "facilities": 8615,
+   "basic": 19,
+   "complete": 0,
+   "last_edit": "2026-11-29",
+   "api_name": "Morocco"
+  },
+  "MDG": {
+   "facilities": 1714,
+   "basic": 4,
+   "complete": 0,
+   "last_edit": "2026-11-29",
+   "api_name": "Madagascar"
+  },
+  "MLI": {
+   "facilities": 1513,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-11-06",
+   "api_name": "Mali"
+  },
+  "MOZ": {
+   "facilities": 1164,
+   "basic": 4,
+   "complete": 0,
+   "last_edit": "2026-10-16",
+   "api_name": "Mozambique"
+  },
+  "MRT": {
+   "facilities": 424,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-11-06",
+   "api_name": "Mauritania"
+  },
+  "MUS": {
+   "facilities": 349,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-10-25",
+   "api_name": "Mauritius"
+  },
+  "MWI": {
+   "facilities": 318,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-09-27",
+   "api_name": "Malawi"
+  },
+  "NAM": {
+   "facilities": 571,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-10-16",
+   "api_name": "Namibia"
+  },
+  "NER": {
+   "facilities": 634,
+   "basic": 3,
+   "complete": 0,
+   "last_edit": "2026-11-09",
+   "api_name": "Niger"
+  },
+  "NGA": {
+   "facilities": 7288,
+   "basic": 17,
+   "complete": 0,
+   "last_edit": "2026-11-24",
+   "api_name": "Nigeria"
+  },
+  "RWA": {
+   "facilities": 1347,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-11-29",
+   "api_name": "Rwanda"
+  },
+  "SDN": {
+   "facilities": 1467,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-12-03",
+   "api_name": "Sudan"
+  },
+  "SEN": {
+   "facilities": 1909,
+   "basic": 444,
+   "complete": 0,
+   "last_edit": "2026-12-03",
+   "api_name": "Senegal"
+  },
+  "SLE": {
+   "facilities": 558,
+   "basic": 22,
+   "complete": 0,
+   "last_edit": "2026-11-25",
+   "api_name": "Sierra Leone"
+  },
+  "SOM": {
+   "facilities": 114,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-11-14",
+   "api_name": "Somalia"
+  },
+  "SSD": {
+   "facilities": 495,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-10-21",
+   "api_name": "South Sudan"
+  },
+  "STP": {
+   "facilities": 28,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-10-14",
+   "api_name": "São Tomé and Príncipe"
+  },
+  "SWZ": {
+   "facilities": 70,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-01-21",
+   "api_name": "Eswatini"
+  },
+  "SYC": {
+   "facilities": 38,
+   "basic": 0,
+   "complete": 0,
+   "last_edit": "2026-08-05",
+   "api_name": "Seychelles"
+  },
+  "TCD": {
+   "facilities": 451,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-11-16",
+   "api_name": "Chad"
+  },
+  "TGO": {
+   "facilities": 970,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-11-16",
+   "api_name": "Togo"
+  },
+  "TUN": {
+   "facilities": 1455,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-12-01",
+   "api_name": "Tunisia"
+  },
+  "TZA": {
+   "facilities": 7057,
+   "basic": 39,
+   "complete": 0,
+   "last_edit": "2026-11-29",
+   "api_name": "Tanzania"
+  },
+  "UGA": {
+   "facilities": 8067,
+   "basic": 32,
+   "complete": 0,
+   "last_edit": "2026-11-28",
+   "api_name": "Uganda"
+  },
+  "ZAF": {
+   "facilities": 3306,
+   "basic": 15,
+   "complete": 0,
+   "last_edit": "2026-12-03",
+   "api_name": "South Africa"
+  },
+  "ZMB": {
+   "facilities": 1673,
+   "basic": 58,
+   "complete": 0,
+   "last_edit": "2026-11-11",
+   "api_name": "Zambia"
+  },
+  "ZWE": {
+   "facilities": 1264,
+   "basic": 1,
+   "complete": 0,
+   "last_edit": "2026-11-12",
+   "api_name": "Zimbabwe"
+  }
+ }
+}

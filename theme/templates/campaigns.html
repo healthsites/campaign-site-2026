@@ -1,29 +1,321 @@
 {% extends "base.html" %}
+{#
+  /campaigns/: the Africa-wide campaigns hub.
+  Every status, count and call to action comes from REGISTER
+  (plugins/campaign_register, reading data/countries.csv). Change a
+  country's status there, never in this template.
+  Works without JavaScript: the map tiles and region tabs are links to the
+  country cards. campaigns-hub.js adds search, filtering and the map card.
+#}
+{% set R = REGISTER %}
+{% set T = R.totals %}
+
+{% block extra_head %}
+<link href="{{ SITEURL }}/theme/css/campaigns-hub.css" rel="stylesheet">
+{% endblock %}
+
+{% macro chips(c) -%}
+<span class="hub-chip s-{{ c.status }}"><i class="fa {{ c.status_icon }}" aria-hidden="true"></i>{{ c.status_label }}</span>
+{%- if c.in_use %} <span class="hub-flag f-use"><i class="fa fa-line-chart" aria-hidden="true"></i>In use</span>{% endif %}
+{%- if c.community_ready %} <span class="hub-flag f-comm"><i class="fa fa-flag" aria-hidden="true"></i>Mapping community ready</span>{% endif %}
+{%- if c.on_hold %} <span class="hub-flag f-hold"><i class="fa fa-pause-circle-o" aria-hidden="true"></i>On hold</span>{% endif %}
+{%- endmacro %}
 
 {% block content %}
 
-<section class="page-header">
-    <div class="container">
-        <h1>{{ page.title }}</h1>
-    </div>
-</section>
+{# ── HERO: headline, search, tile map ─────────────────────────────────── #}
+<section class="hub-hero">
+  <div class="container hub-hero-grid">
+    <div class="hub-hero-text">
+      <p class="hub-kicker">Campaigns · Africa</p>
+      <h1>Every health facility in Africa, on the map.</h1>
+      <p class="hub-lede">Open, validated and led by governments. Built country by country, medical region by medical region.</p>
 
-<section class="page-content">
-    <div class="container">
-        <article class="content">
-            {{ page.content }}
-        </article>
-
-        <div class="campaigns-grid">
-            {% for c in pages | selectattr('campaign_country') | sort(attribute='order') %}
-            <div class="campaign-country">
-                <h3><a href="{{ SITEURL }}/{{ c.url }}">{{ c.country|default(c.title) }}</a></h3>
-                {% if c.summary %}{{ c.summary }}{% endif %}
-                {% if c.languages %}<p class="country-langs">{{ c.languages }}</p>{% endif %}
-                {% if c.stage %}<span class="stage-badge stage-{{ c.stage|lower }}">{{ c.stage|replace('-', ' ')|title }}</span>{% endif %}
-            </div>
-            {% endfor %}
+      <form class="hub-search" role="search" hidden onsubmit="return false">
+        <label for="hub-q">Find your country</label>
+        <div class="hub-search-row">
+          <i class="fa fa-search" aria-hidden="true"></i>
+          <input id="hub-q" type="search" list="hub-names" autocomplete="off"
+                 placeholder="e.g. Senegal, RDC, Ivory Coast, CIV">
         </div>
+        <datalist id="hub-names">
+          {% for c in R.countries %}<option value="{{ c.name }}">{% endfor %}
+        </datalist>
+        <p class="hub-search-status" aria-live="polite"></p>
+      </form>
+
+      <p class="hub-hero-links">
+        <a href="#countries">See all {{ T.countries }} countries</a>
+        <a href="#get-involved">How to take part</a>
+      </p>
     </div>
+
+    <div class="hub-map-card">
+      {% set SH = R.shapes %}
+      {% if SH %}
+      <div class="hub-map-switch" role="group" aria-label="Map style" hidden>
+        <button type="button" data-view="map" aria-pressed="true" data-umami-event="Hub Map Style" data-umami-event-view="map"><i class="fa fa-globe" aria-hidden="true"></i>Map</button>
+        <button type="button" data-view="tiles" aria-pressed="false" data-umami-event="Hub Map Style" data-umami-event-view="tiles"><i class="fa fa-th" aria-hidden="true"></i>Tiles</button>
+      </div>
+
+      {# Outline map: Natural Earth shapes from data/africa_shapes.json #}
+      <svg class="hub-map hub-map-shapes" data-view="map" viewBox="0 0 {{ SH.width }} {{ SH.height }}"
+           role="group" aria-label="Map of Africa, coloured by campaign status">
+        <defs>
+          <pattern id="hub-dots-m" width="5" height="5" patternUnits="userSpaceOnUse">
+            <rect width="5" height="5" fill="#f3f0ea"/><circle cx="1.5" cy="1.5" r=".7" fill="#c4bcae"/>
+          </pattern>
+          <pattern id="hub-hatch-m" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="4" height="4" fill="#86bfe6"/><line x1="0" y1="0" x2="0" y2="4" stroke="#5d9fd0" stroke-width="1.6"/>
+          </pattern>
+          <pattern id="hub-disputed-m" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="4" height="4" fill="#eceae6"/><line x1="0" y1="0" x2="0" y2="4" stroke="#c8c5c2" stroke-width="1.4"/>
+          </pattern>
+        </defs>
+        {% for d in SH.disputed %}
+        <path class="shape-disputed" d="{{ d.d }}"><title>{{ d.name }}: disputed territory, no status</title></path>
+        {% endfor %}
+        {% for c in SH.countries %}
+        <a class="shape s-{{ c.status }}" href="#country-{{ c.iso3 }}" data-iso="{{ c.iso3 }}" data-region="{{ c.au_region }}"
+           aria-label="{{ c.name }}: {{ c.status_label }}{% if c.regions_text %}, {{ c.regions_text }} medical regions{% endif %}{% if c.in_use %}, in use{% endif %}{% if c.community_ready %}, mapping community ready{% endif %}{% if c.on_hold %}, on hold{% endif %}"
+           data-umami-event="Hub Map Country Click" data-umami-event-country="{{ c.iso3 }}">
+          <path class="shape-bg" d="{{ c.shape.d }}"/>
+          {% for r in c.region_shapes %}<path class="region-validated" d="{{ r.d }}"/>{% endfor %}
+          {% if c.shape.marker %}<circle class="shape-bg shape-marker" cx="{{ c.shape.x }}" cy="{{ c.shape.y }}" r="4.5"/>{% endif %}
+          {% if c.community_ready %}<path class="shape-comm" transform="translate({{ c.shape.x - 3 }},{{ c.shape.y - 9 }})" d="M0 0v9M0 0l6 2.5-6 2.5"/>{% endif %}
+          {% if c.in_use %}<circle class="tile-use" cx="{{ c.shape.x }}" cy="{{ c.shape.y }}" r="4.5"/>{% endif %}
+          {% if c.on_hold %}<path class="tile-hold" transform="translate({{ c.shape.x - 3 }},{{ c.shape.y - 3.5 }})" d="M0 0v7M5 0v7"/>{% endif %}
+        </a>
+        {% endfor %}
+      </svg>
+      {% endif %}
+
+      {# Tile map: one square per country, from tile_col and tile_row in data/countries.csv #}
+      {% set TS = 40 %}{% set GAP = 4 %}{% set S = TS + GAP %}
+      <svg class="hub-map hub-map-tiles" data-view="tiles" viewBox="0 0 {{ R.tiles.cols * S - GAP }} {{ R.tiles.rows * S - GAP }}"
+           role="group" aria-label="Tile map of Africa: one square per country, coloured by campaign status"{% if SH %} hidden{% endif %}>
+        <defs>
+          <pattern id="hub-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="#f3f0ea"/><circle cx="2" cy="2" r="1" fill="#c4bcae"/><circle cx="6" cy="6" r="1" fill="#c4bcae"/>
+          </pattern>
+          <pattern id="hub-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" fill="#86bfe6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#5d9fd0" stroke-width="2.2"/>
+          </pattern>
+          <pattern id="hub-disputed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" fill="#eceae6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c8c5c2" stroke-width="2"/>
+          </pattern>
+        </defs>
+        {% for d in R.tiles.disputed %}
+        <g class="tile-disputed" transform="translate({{ d.col * S }},{{ d.row * S }})">
+          <title>{{ d.name }}: disputed territory, no status</title>
+          <rect width="{{ TS }}" height="{{ TS }}" rx="4"/>
+        </g>
+        {% endfor %}
+        {% for c in R.tiles.countries %}
+        <a class="tile s-{{ c.status }}" href="#country-{{ c.iso3 }}" data-iso="{{ c.iso3 }}" data-region="{{ c.au_region }}"
+           aria-label="{{ c.name }}: {{ c.status_label }}{% if c.regions_text %}, {{ c.regions_text }} medical regions{% endif %}{% if c.in_use %}, in use{% endif %}{% if c.community_ready %}, mapping community ready{% endif %}{% if c.on_hold %}, on hold{% endif %}"
+           data-umami-event="Hub Map Tile Click" data-umami-event-country="{{ c.iso3 }}">
+          <g transform="translate({{ c.tile_col * S }},{{ c.tile_row * S }})">
+            <rect class="tile-bg" width="{{ TS }}" height="{{ TS }}" rx="4"/>
+            <text x="{{ TS / 2 }}" y="{{ TS / 2 + (0 if c.regions_text else 4) }}" text-anchor="middle">{{ c.iso3 }}</text>
+            {% if c.regions_text %}{# medical regions validated, e.g. 2/14 #}
+            <text class="tile-regions" x="{{ TS / 2 }}" y="{{ TS - 7 }}" text-anchor="middle">{{ c.regions_text | replace(' of ', '/') }}</text>
+            {% endif %}
+            {% if c.community_ready %}<path class="tile-comm" d="M5 4v10M5 4l7 3-7 3"/>{% endif %}
+            {% if c.in_use %}<circle class="tile-use" cx="{{ TS - 7 }}" cy="7" r="4.5"/>{% endif %}
+            {% if c.on_hold %}<path class="tile-hold" d="M{{ TS - 11 }} {{ TS - 12 }}v7M{{ TS - 6 }} {{ TS - 12 }}v7"/>{% endif %}
+          </g>
+        </a>
+        {% endfor %}
+      </svg>
+      <div class="hub-tip" hidden></div>
+
+      <ul class="hub-legend" aria-label="Campaign status, {{ T.countries }} countries">
+        {% for s in R.statuses %}
+        <li class="s-{{ s.id }}"><span class="hub-swatch s-{{ s.id }}" aria-hidden="true"></span><i class="fa {{ s.icon }}" aria-hidden="true"></i>{{ s.label }} <b>{{ s.count }}</b></li>
+        {% endfor %}
+      </ul>
+      <ul class="hub-legend hub-legend-flags" aria-label="Shown alongside the status">
+        <li><span class="hub-swatch hub-swatch-region" aria-hidden="true"></span>Medical region validated <b>{{ T.regions_validated }}</b></li>
+        <li><span class="hub-key-use" aria-hidden="true"></span>In use <b>{{ R.flags.in_use }}</b></li>
+        <li><i class="fa fa-flag" aria-hidden="true"></i>Mapping community ready <b>{{ R.flags.community_ready }}</b></li>
+        {% if R.flags.on_hold %}<li><i class="fa fa-pause-circle-o" aria-hidden="true"></i>On hold <b>{{ R.flags.on_hold }}</b></li>{% endif %}
+      </ul>
+      <p class="hub-map-note"><span class="hub-swatch hub-swatch-disputed" aria-hidden="true"></span>Western Sahara: disputed territory, no status. Simplified outlines from Natural Earth (public domain); Somaliland is shown as part of Somalia. Neither map implies any position on borders.</p>
+    </div>
+  </div>
 </section>
+
+{# ── COUNTERS ─────────────────────────────────────────────────────────── #}
+<section class="hub-counters" aria-label="Progress so far">
+  <div class="container hub-counter-grid">
+    <div>
+      <b>{{ "{:,}".format(T.osm_facilities) }}</b>
+      <span>facilities on OpenStreetMap{% if T.osm_countries < T.countries %} in the {{ T.osm_countries }} countries counted so far{% else %} in Africa{% endif %}</span>
+    </div>
+    <div>
+      <b>{{ T.taking_part }} <small>of {{ T.countries }}</small></b>
+      <span>countries with interest, a proposal or a campaign</span>
+    </div>
+    <div>
+      <b>{{ "{:,}".format(T.facilities_validated) }}</b>
+      <span>facilities validated in campaigns, in {{ T.regions_validated }} medical regions</span>
+    </div>
+  </div>
+</section>
+
+{# ── COUNTRIES: region tabs and cards ─────────────────────────────────── #}
+<section class="hub-countries" id="countries">
+  <div class="container">
+    <div class="hub-section-head">
+      <h2>All {{ T.countries }} countries</h2>
+      <p class="section-sub">Every country has one status. Pick a region, or find your country above.</p>
+    </div>
+
+    <nav class="hub-regions" aria-label="Regions">
+      <a href="#countries" data-region="all" class="is-active" data-umami-event="Hub Region Click" data-umami-event-region="all">All Africa <span>{{ T.countries }}</span></a>
+      {% for r in R.regions %}
+      <a href="#region-{{ r.id }}" data-region="{{ r.id }}" data-umami-event="Hub Region Click" data-umami-event-region="{{ r.id }}">{{ r.name }} <span>{{ r.countries|length }}</span></a>
+      {% endfor %}
+    </nav>
+    <p class="hub-toolbar" hidden>
+      <label><input type="checkbox" id="hub-taking-part"> Only countries with interest, a proposal or a campaign</label>
+    </p>
+    <p class="hub-empty" hidden>No country matches. Try its French name or its code, such as CIV or RDC.</p>
+
+    {% for r in R.regions %}
+    <section class="hub-region" id="region-{{ r.id }}" data-region="{{ r.id }}" aria-labelledby="region-{{ r.id }}-title">
+      <h3 id="region-{{ r.id }}-title">{{ r.name }} <span>{{ r.countries|length }} countries</span></h3>
+      <div class="hub-grid">
+        {% for c in r.countries %}
+        <article class="hub-card s-{{ c.status }}" id="country-{{ c.iso3 }}" data-iso="{{ c.iso3 }}"
+                 data-region="{{ c.au_region }}" data-status="{{ c.status }}" data-search="{{ c.search }}">
+          <header>
+            <h4>{% if c.page %}<a href="{{ SITEURL }}/{{ c.page }}/">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</h4>
+            {% if c.subname %}<p class="hub-sub">{{ c.subname }}</p>{% endif %}
+          </header>
+          <p class="hub-chips">{{ chips(c) }}</p>
+          {% if c.status != 'open' or c.on_hold or c.in_use %}<p class="hub-meaning">{{ c.meaning }}{% if c.on_hold %} The work is paused.{% endif %}{% if c.in_use %} {{ c.in_use_text }}{% endif %}</p>{% endif %}
+          <dl class="hub-stats">
+            {% if c.regions_text %}
+            <div><dt>Medical regions validated</dt><dd>{{ c.regions_text }}</dd></div>
+            {% endif %}
+            {% if c.facilities_validated %}
+            <div><dt>Facilities validated</dt><dd>{{ "{:,}".format(c.facilities_validated) }}</dd></div>
+            {% endif %}
+            {% if c.osm_facilities is not none %}
+            <div><dt>Facilities on OpenStreetMap</dt><dd>{{ "{:,}".format(c.osm_facilities) }}</dd></div>
+            {% endif %}
+          </dl>
+          {% if c.interested_orgs or c.ready_communities %}
+          <ul class="hub-counts">
+            {% if c.interested_orgs %}<li><b>{{ c.interested_orgs }}</b> {{ 'organisation wants' if c.interested_orgs == 1 else 'organisations want' }} accurate health facility data here</li>{% endif %}
+            {% if c.ready_communities %}<li><b>{{ c.ready_communities }}</b> {{ 'mapping community is' if c.ready_communities == 1 else 'mapping communities are' }} ready to run a campaign here</li>{% endif %}
+          </ul>
+          {% endif %}
+          <footer>
+            <a class="hub-cta" href="{{ c.cta_url }}"{% if c.status == 'validated' %} target="_blank" rel="noopener"{% endif %}
+               data-umami-event="Hub Country CTA Click" data-umami-event-country="{{ c.iso3 }}" data-umami-event-ask="{{ c.cta_ask }}">{{ c.cta_label }} →</a>
+            {% if c.page %}<a class="hub-view" href="{{ SITEURL }}/{{ c.page }}/" data-umami-event="Hub View Country Click" data-umami-event-country="{{ c.iso3 }}">View country page</a>{% endif %}
+          </footer>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    {% if R.counts_updated %}<p class="hub-source">Facility counts: healthsites.io API, © OpenStreetMap contributors (ODbL). Countries with a campaign page are counted weekly; the others were counted on {{ R.counts_updated }}.</p>
+    {% else %}<p class="hub-source">Facility counts: healthsites.io API, © OpenStreetMap contributors (ODbL), refreshed weekly.</p>{% endif %}
+  </div>
+</section>
+
+{# ── PROOF: two campaigns ─────────────────────────────────────────────── #}
+{% set sen = R.by_iso.SEN %}{% set cod = R.by_iso.COD %}
+<section class="hub-proof">
+  <div class="container">
+    <div class="hub-section-head">
+      <h2>Where the method is working</h2>
+    </div>
+    <div class="hub-proof-grid">
+      <article class="hub-proof-card">
+        <p class="hub-chips">{{ chips(sen) }}</p>
+        <h3>Senegal</h3>
+        <p><b>{{ sen.regions_text }}</b> medical regions validated so far: <b>398</b> facilities in Saint-Louis, where the Ministry of Health validated the names, and <b>212</b> in Matam. Six more regions are proposed priorities, for the Ministry to confirm.</p>
+        <a class="hub-cta" href="{{ SITEURL }}/{{ sen.page }}/" data-umami-event="Hub Proof Click" data-umami-event-country="SEN">See the Senegal campaign →</a>
+      </article>
+      <article class="hub-proof-card">
+        <p class="hub-chips">{{ chips(cod) }}</p>
+        <h3>DR Congo</h3>
+        <p>{{ cod.in_use_text }} The dashboard is described in <a href="https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(26)00330-0/fulltext" target="_blank" rel="noopener" data-umami-event="Hub Lancet Click"><i>The Lancet Infectious Diseases</i></a>.</p>
+        <a class="hub-cta" href="{{ SITEURL }}/{{ cod.page }}/" data-umami-event="Hub Proof Click" data-umami-event-country="COD">See the DR Congo page →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+{# ── HOW A CAMPAIGN WORKS ─────────────────────────────────────────────── #}
+<section class="hub-how">
+  <div class="container">
+    <div class="hub-section-head">
+      <h2>How a campaign works</h2>
+      <p class="section-sub">The Ministry of Health is part of every step, one medical region at a time.</p>
+    </div>
+    <ol class="hub-steps">
+      <li><b>Ministry sets priorities</b><span>Chooses the medical regions and the needs to cover first.</span></li>
+      <li><b>Partners fund a region</b><span>Funding follows the Ministry's priorities, one region at a time.</span></li>
+      <li><b>Mapping community validates with the Ministry</b><span>Local mappers visit each facility; the Ministry confirms the details.</span></li>
+      <li><b>Data published openly and kept current</b><span>On OpenStreetMap, free to use, updated as facilities change.</span></li>
+    </ol>
+    <p class="hub-method"><a href="https://doi.org/10.5281/zenodo.10443334" target="_blank" rel="noopener" data-umami-event="Hub Method Click">Read the peer-reviewed method →</a></p>
+  </div>
+</section>
+
+{# ── THREE DOORS ──────────────────────────────────────────────────────── #}
+<section class="hub-doors-band" id="get-involved">
+  <div class="container">
+    <div class="hub-section-head">
+      <h2>Three ways in</h2>
+      <p class="section-sub">Each opens our contact form. Tell us your country, and we'll take it from there.</p>
+    </div>
+    <div class="hub-doors">
+      <div class="hub-door hub-door-moh">
+        <p class="hub-door-icon" aria-hidden="true"><i class="fa fa-university"></i></p>
+        <h3>Ministry of Health</h3>
+        <p class="hub-door-who">National health information and data teams</p>
+        <a class="hub-btn hub-btn-solid" href="{{ R.contact['facility-data-check'] }}" data-umami-event="Hub Door Click" data-umami-event-ask="facility-data-check">Request a facility data check</a>
+        <p>Free. See what's mapped in each medical region and set your priorities.</p>
+      </div>
+      <div class="hub-door">
+        <p class="hub-door-icon" aria-hidden="true"><i class="fa fa-handshake-o"></i></p>
+        <h3>Partners</h3>
+        <p class="hub-door-who">Data users, funders, NGOs and UN agencies</p>
+        <a class="hub-btn" href="{{ R.contact['register-interest'] }}" data-umami-event="Hub Door Click" data-umami-event-ask="register-interest">Register interest</a>
+        <p>Tell us you need accurate health facility data in a country.</p>
+      </div>
+      <div class="hub-door">
+        <p class="hub-door-icon" aria-hidden="true"><i class="fa fa-map-signs"></i></p>
+        <h3>Mapping communities</h3>
+        <p class="hub-door-who">OpenStreetMap communities and YouthMappers chapters</p>
+        <a class="hub-btn" href="{{ R.contact_offer }}" data-umami-event="Hub Door Click" data-umami-event-ask="offer-campaign">Offer to run a campaign</a>
+        <p>Paid field work in funded campaigns, with training in the method.</p>
+      </div>
+    </div>
+    <p class="hub-privacy">We publish counts only. Organisation names stay private unless you ask to be listed.</p>
+  </div>
+</section>
+
+{# ── EVIDENCE ─────────────────────────────────────────────────────────── #}
+<section class="hub-evidence">
+  <div class="container">
+    <div>
+      <p class="hub-kicker">Why Africa-wide</p>
+      <p class="hub-evidence-text">In 2020, only 7 of 52 sub-Saharan African countries had an open, downloadable, geocoded list of health facilities. <i>BMC Medicine</i> called for one harmonised, openly licensed, government-led database for the region.</p>
+      <p class="hub-cite">Macharia PM, Beňová L, Ray N, et al. Putting health facilities on the map. <i>BMC Medicine</i> 2025;23:211. <a href="https://doi.org/10.1186/s12916-025-04023-z" target="_blank" rel="noopener" data-umami-event="Hub BMC Click">doi:10.1186/s12916-025-04023-z</a></p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ SITEURL }}/theme/js/campaigns-hub.js" defer></script>
 {% endblock %}
