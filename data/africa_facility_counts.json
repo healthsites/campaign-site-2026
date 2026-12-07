@@ -1,5 +1,5 @@
 {
- "downloaded": "2026-12-03",
+ "downloaded": "2026-12-07",
  "source": "healthsites.io API v3, /facilities/statistic/",
  "attribution": "healthsites.io / (c) OpenStreetMap contributors",
  "licence": "ODbL 1.0",
@@ -26,7 +26,7 @@
    "api_name": "Benin"
   },
   "BFA": {
-   "facilities": 1252,
+   "facilities": 1253,
    "basic": 11,
    "complete": 0,
    "last_edit": "2026-11-24",
@@ -47,10 +47,10 @@
    "api_name": "Central African Republic"
   },
   "CIV": {
-   "facilities": 2496,
+   "facilities": 2499,
    "basic": 8,
    "complete": 0,
-   "last_edit": "2026-11-13",
+   "last_edit": "2026-12-04",
    "api_name": "Ivory Coast"
   },
   "CMR": {
@@ -61,10 +61,10 @@
    "api_name": "Cameroon"
   },
   "COD": {
-   "facilities": 3743,
+   "facilities": 3744,
    "basic": 11,
    "complete": 0,
-   "last_edit": "2026-11-20",
+   "last_edit": "2026-12-04",
    "api_name": "Democratic Republic of the Congo"
   },
   "COG": {
@@ -96,17 +96,17 @@
    "api_name": "Djibouti"
   },
   "DZA": {
-   "facilities": 11235,
+   "facilities": 11233,
    "basic": 19,
    "complete": 0,
-   "last_edit": "2026-12-03",
+   "last_edit": "2026-12-06",
    "api_name": "Algeria"
   },
   "EGY": {
-   "facilities": 2069,
+   "facilities": 2071,
    "basic": 0,
    "complete": 0,
-   "last_edit": "2026-11-29",
+   "last_edit": "2026-12-04",
    "api_name": "Egypt"
   },
   "ERI": {
@@ -127,14 +127,14 @@
    "facilities": 382,
    "basic": 11,
    "complete": 0,
-   "last_edit": "2026-12-01",
+   "last_edit": "2026-12-04",
    "api_name": "Gabon"
   },
   "GHA": {
-   "facilities": 2306,
+   "facilities": 2307,
    "basic": 31,
    "complete": 0,
-   "last_edit": "2026-12-02",
+   "last_edit": "2026-12-06",
    "api_name": "Ghana"
   },
   "GIN": {
@@ -166,10 +166,10 @@
    "api_name": "Equatorial Guinea"
   },
   "KEN": {
-   "facilities": 2645,
+   "facilities": 2644,
    "basic": 19,
    "complete": 0,
-   "last_edit": "2026-12-02",
+   "last_edit": "2026-12-06",
    "api_name": "Kenya"
   },
   "LBR": {
@@ -194,14 +194,14 @@
    "api_name": "Lesotho"
   },
   "MAR": {
-   "facilities": 8615,
+   "facilities": 8621,
    "basic": 19,
    "complete": 0,
-   "last_edit": "2026-11-29",
+   "last_edit": "2026-12-06",
    "api_name": "Morocco"
   },
   "MDG": {
-   "facilities": 1714,
+   "facilities": 1715,
    "basic": 4,
    "complete": 0,
    "last_edit": "2026-11-29",
@@ -257,21 +257,21 @@
    "api_name": "Niger"
   },
   "NGA": {
-   "facilities": 7288,
+   "facilities": 7287,
    "basic": 17,
    "complete": 0,
-   "last_edit": "2026-11-24",
+   "last_edit": "2026-12-04",
    "api_name": "Nigeria"
   },
   "RWA": {
-   "facilities": 1347,
+   "facilities": 1345,
    "basic": 1,
    "complete": 0,
    "last_edit": "2026-11-29",
    "api_name": "Rwanda"
   },
   "SDN": {
-   "facilities": 1467,
+   "facilities": 1470,
    "basic": 1,
    "complete": 0,
    "last_edit": "2026-12-03",
@@ -299,7 +299,7 @@
    "api_name": "Somalia"
   },
   "SSD": {
-   "facilities": 495,
+   "facilities": 492,
    "basic": 1,
    "complete": 0,
    "last_edit": "2026-10-21",
@@ -341,17 +341,17 @@
    "api_name": "Togo"
   },
   "TUN": {
-   "facilities": 1455,
+   "facilities": 1454,
    "basic": 1,
    "complete": 0,
-   "last_edit": "2026-12-01",
+   "last_edit": "2026-12-05",
    "api_name": "Tunisia"
   },
   "TZA": {
    "facilities": 7057,
    "basic": 39,
    "complete": 0,
-   "last_edit": "2026-11-29",
+   "last_edit": "2026-12-05",
    "api_name": "Tanzania"
   },
   "UGA": {
@@ -362,10 +362,10 @@
    "api_name": "Uganda"
   },
   "ZAF": {
-   "facilities": 3306,
+   "facilities": 3309,
    "basic": 15,
    "complete": 0,
-   "last_edit": "2026-12-03",
+   "last_edit": "2026-12-06",
    "api_name": "South Africa"
   },
   "ZMB": {
